@@ -1,0 +1,47 @@
+# BCCo report builder: every 5 minutes, checks the reports portal for new report requests,
+# comments, publish and restore requests, and does the work. Claude access is keyless
+# (Anthropic workload identity federation); the portal checks GitHub's signed token.
+name: build-reports
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: write
+  pages: write
+concurrency:
+  group: report-builder
+  cancel-in-progress: false
+env:
+  PORTAL_API: https://script.google.com/macros/s/AKfycbxAGpnU16rCqbEAv-R57JkeujrQJFFIcXX5eeZ03S6NCdzpY9IGgvAnfQJBLabn1ibc/exec
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check for work
+        id: peek
+        run: |
+          pip install -q requests
+          python builder/main.py --peek
+      - name: Install tools
+        if: steps.peek.outputs.work == 'yes'
+        run: |
+          pip install -q opencv-python-headless numpy cairocffi playwright
+          python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -qq fonts-inter >/dev/null
+          mkdir -p ~/.fonts
+          curl -sSL -o ~/.fonts/Fraunces.ttf "https://github.com/google/fonts/raw/main/ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"
+          fc-cache -f >/dev/null
+      - name: Build reports
+        if: steps.peek.outputs.work == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python builder/main.py

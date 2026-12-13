@@ -8,20 +8,27 @@
 body{margin:0;min-height:100vh;color:#fff;font:400 15px/1.5 Inter,sans-serif;
   background:radial-gradient(1200px 600px at 70% -10%,rgba(196,31,156,.16),transparent 60%),radial-gradient(900px 500px at 0% 10%,rgba(255,61,46,.10),transparent 60%),#000}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.12)}
-header img{height:40px;width:auto;display:block}
+header img{height:40px;width:auto;display:block;cursor:pointer}
 .who{font-size:13px;color:rgba(255,255,255,.55)}.who button{background:none;border:0;color:#fff;cursor:pointer;font:500 13px Inter,sans-serif;padding:0 0 0 12px;text-decoration:underline;text-underline-offset:3px}
 main{max-width:1040px;margin:0 auto;padding:64px 24px 90px}
 h1{font:600 38px/1.1 Montserrat,Inter,sans-serif;text-align:center;margin:0 0 10px}
+h2{font:600 26px/1.2 Montserrat,Inter,sans-serif;margin:0}
 .g{background:linear-gradient(90deg,#ff3d2e 0%,#e3245f 55%,#c41f9c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{text-align:center;color:rgba(255,255,255,.55);margin:0 auto 34px;max-width:520px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-input{height:46px;min-width:0;width:300px;max-width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#fff;font:16px Inter,sans-serif;padding:10px 14px;outline:none}
-input:focus{border-color:rgba(255,255,255,.35)}
-.btn{height:46px;border:1px solid transparent;border-radius:12px;background:#fff;color:#000;font:600 15px Inter,sans-serif;padding:0 20px;cursor:pointer}
+input,textarea{min-width:0;width:300px;max-width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#fff;font:16px Inter,sans-serif;padding:10px 14px;outline:none}
+input{height:46px}textarea{width:100%;min-height:92px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:rgba(255,255,255,.35)}
+.btn{height:46px;border:1px solid transparent;border-radius:12px;background:#fff;color:#000;font:600 15px Inter,sans-serif;padding:0 20px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.22)}
+.btn.grad{background:linear-gradient(90deg,#ff3d2e,#e3245f 55%,#c41f9c);color:#fff}
+.btn.sm{height:38px;font-size:13.5px;padding:0 14px;border-radius:10px}
 .btn:disabled{opacity:.5;cursor:default}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .msg{text-align:center;margin-top:14px;font-size:14px;color:rgba(255,255,255,.6);min-height:20px}.msg.err{color:#ff7a6e}
 .link{background:none;border:0;color:rgba(255,255,255,.6);font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
-.search{display:block;width:340px;margin:0 auto 26px}
+.bar{display:flex;gap:12px;justify-content:center;align-items:center;margin:0 auto 26px;flex-wrap:wrap}
+.search{width:340px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
 .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s}
 .card:hover{border-color:rgba(255,255,255,.28)}
@@ -30,52 +37,180 @@ input:focus{border-color:rgba(255,255,255,.35)}
 .card .h{color:rgba(255,255,255,.6);font-size:13.5px}.card .d{color:rgba(255,255,255,.35);font-size:12px}
 .acts{display:flex;gap:8px;margin-top:14px}
 .acts a,.acts button{flex:1;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;font:600 13.5px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.acts a{background:#fff;color:#000;border:1px solid #fff}
+.acts a,.acts .pri{background:#fff;color:#000;border:1px solid #fff}
 .acts button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2)}
-.acts button.ok{border-color:#e3245f;color:#ff7aa0}
+.ok{border-color:#e3245f!important;color:#ff7aa0!important}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);align-self:flex-start}
+.chip.live{border-color:rgba(80,220,140,.5);color:#7ee0a6}.chip.draft{border-color:rgba(245,199,106,.5);color:#f5c76a}
+.chip.building,.chip.queued{border-color:rgba(140,160,255,.5);color:#aab7ff}.chip.error{border-color:rgba(255,122,110,.6);color:#ff7a6e}
+.chip .sp{width:8px;height:8px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .empty{text-align:center;color:rgba(255,255,255,.5)}
 [hidden]{display:none!important}
-@media(max-width:560px){header{padding:14px 16px}header img{height:32px}h1{font-size:30px}main{padding-top:44px}.row input,.row .btn{width:100%}.search{width:100%}}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:10}
+.sheet{width:100%;max-width:560px;background:#0b0b0d;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px}
+.sheet h2{margin-bottom:6px}.sheet .hint{color:rgba(255,255,255,.5);font-size:13.5px;margin:0 0 18px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.f label{font:600 13px Inter,sans-serif}.f small{color:rgba(255,255,255,.45);font-size:12.5px}
+.f input{width:100%}
+.sheet .row{justify-content:flex-end;margin-top:8px}
+/* detail */
+.back{background:none;border:0;color:rgba(255,255,255,.6);font:500 14px Inter,sans-serif;cursor:pointer;padding:0;margin-bottom:22px}
+.dhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}
+.dhead .b{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dmsg{color:rgba(255,255,255,.6);font-size:14px;margin:8px 0 18px}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.frame{width:100%;height:70vh;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0A0B12;display:block}
+.cols{display:grid;grid-template-columns:1fr;gap:22px;margin-top:28px}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px}
+.panel h3{font:600 16px Montserrat,Inter,sans-serif;margin:0 0 4px}.panel p.s{color:rgba(255,255,255,.5);font-size:13.5px;margin:0 0 14px}
+.cm{border-top:1px solid rgba(255,255,255,.08);padding:14px 0}
+.cm .who2{font-size:12.5px;color:rgba(255,255,255,.45)}.cm .t{margin:4px 0 6px;white-space:pre-wrap}
+.cm .rep{background:rgba(255,255,255,.04);border-left:2px solid #e3245f;padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;color:rgba(255,255,255,.8)}
+.vers{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:rgba(255,255,255,.7)}
+.vers select{height:38px;background:#111;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:0 10px;font:14px Inter,sans-serif}
+.src a{color:rgba(255,255,255,.7)}
+@media(max-width:560px){header{padding:14px 16px}header img{height:32px}h1{font-size:30px}main{padding-top:44px}.row input,.row .btn{width:100%}.search{width:100%}.frame{height:60vh}}
 </style></head><body>
-<header><img src="https://framerusercontent.com/images/ct07LkMttCFmSLnCPxMnEyL0YbI.png" alt="Boring Copy Co."><div class="who" id="who" hidden></div></header>
+<header><img id="home" src="https://framerusercontent.com/images/ct07LkMttCFmSLnCPxMnEyL0YbI.png" alt="Boring Copy Co."><div class="who" id="who" hidden></div></header>
 <main>
-  <h1>Campaign <span class="g">reports</span></h1>
-  <p class="sub" id="sub">Sign in with your @boringcopycompany.com email. We’ll send you a code.</p>
-
-  <section id="step1">
-    <form class="row" id="f1"><input id="email" type="email" placeholder="you@boringcopycompany.com" autocomplete="email" required><button class="btn" id="b1">Get code</button></form>
-  </section>
-  <section id="step2" hidden>
-    <form class="row" id="f2"><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" required><button class="btn" id="b2">Verify</button></form>
-    <div style="text-align:center"><button class="link" id="back" type="button">Use a different email</button></div>
+  <section id="login">
+    <h1>Campaign <span class="g">reports</span></h1>
+    <p class="sub">Sign in with your @boringcopycompany.com email. We’ll send you a code.</p>
+    <div id="step1"><form class="row" id="f1"><input id="email" type="email" placeholder="you@boringcopycompany.com" autocomplete="email" required><button class="btn" id="b1">Get code</button></form></div>
+    <div id="step2" hidden>
+      <form class="row" id="f2"><input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" required><button class="btn" id="b2">Verify</button></form>
+      <div style="text-align:center"><button class="link" id="back" type="button">Use a different email</button></div>
+    </div>
   </section>
   <div class="msg" id="msg"></div>
 
   <section id="list" hidden>
-    <input class="search" id="q" placeholder="Search brand or campaign…">
+    <h1 style="margin-bottom:26px">Campaign <span class="g">reports</span></h1>
+    <div class="bar"><input class="search" id="q" placeholder="Search brand or campaign…"><button class="btn grad" id="new" type="button">+ New report</button></div>
     <div class="grid" id="grid"></div>
   </section>
+
+  <section id="detail" hidden>
+    <button class="back" id="dback" type="button">← All reports</button>
+    <div class="dhead"><div><div class="b g" id="dbrand"></div><h2 id="dcamp"></h2></div><span id="dchip"></span></div>
+    <div class="dmsg" id="dmsg"></div>
+    <div class="dacts" id="dacts"></div>
+    <iframe class="frame" id="frame" hidden title="Report preview"></iframe>
+    <div class="cols">
+      <div class="panel" id="cpanel">
+        <h3>Suggest a change</h3>
+        <p class="s">Write it like you’d tell a designer: “merge FOC into the real tiers”, “make the logo bigger”, “drop the engagement mix section”. The AI makes the change and posts a new version in a few minutes. Numbers come from the sheet — fix the sheet, then press “Re-read sheet”.</p>
+        <form id="cf"><textarea id="ctext" placeholder="What should change?"></textarea>
+          <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn sm" id="cbtn">Send to AI</button></div></form>
+        <div id="clist"></div>
+      </div>
+      <div class="panel">
+        <h3>Versions & source</h3>
+        <p class="s">Every change is saved as a new version. Restoring an old one creates a new version, so nothing is lost.</p>
+        <div class="vers" id="vers"></div>
+        <p class="src" id="src" style="font-size:13.5px;margin:14px 0 0"></p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<div class="modal" id="modal" hidden>
+  <form class="sheet" id="nf">
+    <h2>New <span class="g">report</span></h2>
+    <p class="hint">The AI builds a first draft from the sheet and screenshots, usually within 10–15 minutes. You’ll get an email when it’s ready. Share the sheet and the folder with <b>connect@boringcopycompany.com</b> first.</p>
+    <div class="f"><label for="nbrand">Brand</label><input id="nbrand" placeholder="e.g. JioHotstar" required></div>
+    <div class="f"><label for="ncamp">Campaign</label><input id="ncamp" placeholder="e.g. Dhai Chaal — Advocacy" required></div>
+    <div class="f"><label for="nsheet">Google Sheet (campaign report)</label><input id="nsheet" placeholder="https://docs.google.com/spreadsheets/…" required><small>One tab per creator tier, with columns for creator, followers, live link, likes, comments, shares, saves, views, reach.</small></div>
+    <div class="f"><label for="nfolder">Drive folder (screenshots) — optional</label><input id="nfolder" placeholder="https://drive.google.com/drive/folders/…"><small>Top-post screenshots. Add the campaign key art named <b>bg</b> and the client logo named <b>logo</b> (transparent PNG) to the same folder.</small></div>
+    <div class="f"><label for="nnotes">Notes for the AI — optional</label><textarea id="nnotes" placeholder="Anything it should know: campaign goal, tiers to combine, things to highlight…"></textarea></div>
+    <div class="msg" id="nmsg" style="text-align:left;margin:0 0 6px"></div>
+    <div class="row"><button class="btn ghost" type="button" id="ncancel">Cancel</button><button class="btn" id="nbtn">Build report</button></div>
+  </form>
+</div>
+
 <script>
 const API="https://script.google.com/macros/s/AKfycbxAGpnU16rCqbEAv-R57JkeujrQJFFIcXX5eeZ03S6NCdzpY9IGgvAnfQJBLabn1ibc/exec", KEY="bcco_reports_session";
 const $=id=>document.getElementById(id);
-let ALL=[], EMAIL="";
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function say(t,err){$("msg").textContent=t||"";$("msg").className="msg"+(err?" err":"")}
+let ALL=[], EMAIL="", TOKEN=null, CUR=null, POLL=null, PUB=false;
+const ST={queued:"Queued",building:"Building",draft:"Draft",live:"Live",error:"Needs attention"};
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function say(t,err,el){const m=$(el||"msg");m.textContent=t||"";m.className="msg"+(err?" err":"")}
 function store(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}}
 function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-async function call(fn,data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({fn},data))});return r.json()}
-function showLogin(){$("step1").hidden=false;$("step2").hidden=true;$("list").hidden=true;$("who").hidden=true;$("sub").hidden=false}
+async function call(fn,data){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({fn,token:TOKEN},data||{}))});const j=await r.json();
+  if(!j.ok&&j.error==="SESSION"){store(null);TOKEN=null;showLogin();throw new Error("SESSION")}return j}
+function chip(r){const s=r.status||"live";const live2=s==="live"&&r.version>r.liveVersion&&r.liveVersion;
+  return `<span class="chip ${s}">${s==="building"||s==="queued"?'<span class="sp"></span>':""}${ST[s]||s}${live2?" · unpublished changes":""}</span>`}
+function view(name){["login","list","detail"].forEach(v=>$(v).hidden=v!==name)}
+function showLogin(){view("login");$("step1").hidden=false;$("step2").hidden=true;$("who").hidden=true;clearInterval(POLL)}
+function copyBtn(b,url){navigator.clipboard.writeText(url).then(()=>{const t=b.textContent;b.textContent="Copied ✓";b.classList.add("ok");setTimeout(()=>{b.textContent=t;b.classList.remove("ok")},1800)}).catch(()=>prompt("Copy this link:",url))}
+
+// ---------- list ----------
 function render(){const q=$("q").value.trim().toLowerCase();
   const rows=ALL.filter(r=>!q||(r.brand+" "+r.campaign).toLowerCase().includes(q));
-  $("grid").innerHTML=rows.length?rows.map(r=>`<div class="card"><div class="b g">${esc(r.brand)}</div><div class="c">${esc(r.campaign)}</div>${r.headline?`<div class="h">${esc(r.headline)}</div>`:""}${r.date?`<div class="d">Added ${esc(r.date)}</div>`:""}<div class="acts"><a href="${esc(r.link)}" target="_blank" rel="noopener">Open ↗</a><button type="button" data-l="${esc(r.link)}">Copy link</button></div></div>`).join(""):`<p class="empty">No reports match.</p>`}
-async function loadList(token){say("Loading reports…");
-  try{const r=await call("list",{token});
-    if(!r.ok){store(null);showLogin();say(r.error==="SESSION"?"":r.error,r.error!=="SESSION");return}
-    ALL=r.data.reports||[];say("");$("step1").hidden=true;$("step2").hidden=true;$("sub").hidden=true;$("list").hidden=false;
-    $("who").hidden=false;$("who").innerHTML=esc(r.data.email)+'<button id="out" type="button">Sign out</button>';
-    $("out").onclick=async()=>{call("signOut",{token}).catch(()=>{});store(null);ALL=[];showLogin();say("Signed out.")};render();
-  }catch(e){showLogin();say("Couldn’t reach the server. Refresh and try again.",true)}}
+  $("grid").innerHTML=rows.length?rows.map(r=>{
+    const open=r.id?`<button type="button" class="pri" data-open="${esc(r.id)}">${r.status==="live"?"Manage":"Open"}</button>`:`<a href="${esc(r.link)}" target="_blank" rel="noopener">Open ↗</a>`;
+    const cp=r.link?`<button type="button" data-l="${esc(r.link)}">Copy link</button>`:"";
+    return `<div class="card">${r.id?chip(r):""}<div class="b g">${esc(r.brand)}</div><div class="c">${esc(r.campaign)}</div>${r.headline?`<div class="h">${esc(r.headline)}</div>`:""}<div class="d">${r.date?"Added "+esc(r.date):""}${r.createdBy?" · "+esc(r.createdBy.split("@")[0]):""}</div><div class="acts">${open}${cp}</div></div>`}).join(""):`<p class="empty">No reports yet.</p>`}
+async function loadList(){say("Loading reports…");
+  try{const r=await call("list");if(!r.ok){say(r.error,true);return}
+    ALL=r.data.reports||[];PUB=r.data.publisher;EMAIL=r.data.email;say("");
+    $("who").hidden=false;$("who").innerHTML=esc(EMAIL)+'<button id="out" type="button">Sign out</button>';
+    $("out").onclick=async()=>{call("signOut").catch(()=>{});store(null);TOKEN=null;ALL=[];showLogin();say("Signed out.")};
+    route();
+  }catch(e){if(e.message!=="SESSION"){showLogin();say("Couldn’t reach the server. Refresh and try again.",true)}}}
+function route(){clearInterval(POLL);const m=location.hash.match(/r=([\w-]+)/);
+  if(m){openDetail(m[1])}else{view("list");render();if(ALL.some(r=>["queued","building"].includes(r.status)))POLL=setInterval(refreshList,20000)}}
+async function refreshList(){try{const r=await call("list");if(r.ok){ALL=r.data.reports;render()}}catch(e){}}
+
+// ---------- detail ----------
+async function openDetail(id,quiet){if(!quiet){view("detail");$("dcamp").textContent="Loading…";$("dbrand").textContent="";$("dacts").innerHTML="";$("dmsg").textContent="";$("frame").hidden=true;$("clist").innerHTML=""}
+  try{const r=await call("detail",{id});if(!r.ok){$("dmsg").textContent=r.error;return}drawDetail(r.data)}catch(e){}}
+function drawDetail(d){const r=d.report,prev=CUR;CUR=d;
+  $("dbrand").textContent=r.brand;$("dcamp").textContent=r.campaign;$("dchip").innerHTML=chip(r);
+  $("dmsg").textContent=r.message||"";
+  const ready=["draft","live"].includes(r.status), a=[];
+  if(r.draftUrl&&r.version)a.push(`<a class="btn sm" href="${esc(r.draftUrl)}" target="_blank" rel="noopener">Open draft ↗</a>`);
+  if(r.link)a.push(`<a class="btn sm ghost" href="${esc(r.link)}" target="_blank" rel="noopener">Open live ↗</a>`,`<button class="btn sm ghost" type="button" data-copy="${esc(r.link)}">Copy live link</button>`);
+  if(ready&&PUB&&(r.status==="draft"||r.version>r.liveVersion)&&!r.pending)a.push(`<button class="btn sm grad" type="button" data-act="publish">${r.link?"Publish changes":"Publish"}</button>`);
+  if(ready&&!r.pending)a.push(`<button class="btn sm ghost" type="button" data-act="refresh">Re-read sheet</button>`);
+  if(r.status==="error")a.push(`<button class="btn sm" type="button" data-act="retry">Try again</button>`);
+  $("dacts").innerHTML=a.join("");
+  const src=r.draftUrl&&r.version?r.draftUrl+"?v="+r.version:"";
+  if(src){$("frame").hidden=false;if($("frame").dataset.src!==src){$("frame").src=src;$("frame").dataset.src=src}}else $("frame").hidden=true;
+  $("cpanel").hidden=!r.version;
+  $("clist").innerHTML=d.comments.slice().reverse().map(c=>`<div class="cm"><div class="who2">${esc(c.author.split("@")[0])} · ${esc(c.at)}${c.version?" · made v"+c.version:""}</div><div class="t">${esc(c.text)}</div>${
+    c.status==="queued"||c.status==="working"?`<span class="chip building"><span class="sp"></span>${c.status==="queued"?"Waiting for the AI":"AI is working on it"}</span>`:
+    `<div class="rep">${esc(c.reply||"")}</div>`}</div>`).join("");
+  const opts=[];for(let v=r.version;v>=1;v--)opts.push(`<option value="${v}">Version ${v}${v===r.version?" (current)":""}${v===r.liveVersion?" · live":""}</option>`);
+  $("vers").innerHTML=r.version?`Current: <b>v${r.version}</b>${r.liveVersion?` · Live: <b>v${r.liveVersion}</b>`:""}${r.version>1?` <select id="vsel">${opts.join("")}</select><button class="btn sm ghost" type="button" data-act="restore">Restore</button>`:""}`:"No versions yet.";
+  $("src").innerHTML=`<a href="${esc(r.sheetUrl)}" target="_blank" rel="noopener">Campaign sheet ↗</a>${r.folderUrl?` · <a href="${esc(r.folderUrl)}" target="_blank" rel="noopener">Screenshots folder ↗</a>`:""}${r.createdBy?` · requested by ${esc(r.createdBy)}`:""}`;
+  clearInterval(POLL);
+  if(["queued","building"].includes(r.status)||r.pending||d.comments.some(c=>["queued","working"].includes(c.status)))POLL=setInterval(()=>openDetail(r.id,true),15000);
+}
+$("dacts").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c)return copyBtn(c,c.dataset.copy);const b=e.target.closest("[data-act]");if(b)act(b.dataset.act,b)});
+$("vers").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b)act(b.dataset.act,b)});
+async function act(type,b){const r=CUR.report;let extra={};
+  if(type==="publish"&&!confirm(r.link?"Update the live report with the current draft (v"+r.version+")? Anyone with the link will see the change.":"Publish this report? It gets a public link you can send to the brand."))return;
+  if(type==="restore"){extra.version=Number($("vsel").value);if(extra.version===r.version)return;if(!confirm("Restore version "+extra.version+"? It becomes a new version; nothing is deleted."))return}
+  b.disabled=true;try{const x=await call(type,Object.assign({id:r.id},extra));if(!x.ok){alert(x.error);b.disabled=false;return}drawDetail(x.data)}catch(e){b.disabled=false}}
+$("cf").onsubmit=async e=>{e.preventDefault();const t=$("ctext").value.trim();if(!t)return;$("cbtn").disabled=true;
+  try{const x=await call("comment",{id:CUR.report.id,text:t});if(!x.ok){alert(x.error);return}$("ctext").value="";drawDetail(x.data)}catch(e){}finally{$("cbtn").disabled=false}};
+$("dback").onclick=()=>{location.hash="";refreshList()};
+$("home").onclick=()=>{if(TOKEN)location.hash=""};
+window.addEventListener("hashchange",()=>{if(TOKEN)route()});
+
+// ---------- new report ----------
+$("new").onclick=()=>{$("modal").hidden=false;say("",0,"nmsg");$("nbrand").focus()};
+$("ncancel").onclick=()=>$("modal").hidden=true;
+$("nf").onsubmit=async e=>{e.preventDefault();$("nbtn").disabled=true;say("Checking the sheet and folder…",0,"nmsg");
+  try{const x=await call("create",{brand:$("nbrand").value,campaign:$("ncamp").value,sheetUrl:$("nsheet").value,folderUrl:$("nfolder").value,notes:$("nnotes").value});
+    if(!x.ok){say(x.error,true,"nmsg");return}
+    $("modal").hidden=true;$("nf").reset();location.hash="r="+x.data.id}
+  catch(e){say("Couldn’t reach the server. Try again.",true,"nmsg")}finally{$("nbtn").disabled=false}};
+
+// ---------- login ----------
 $("f1").onsubmit=async e=>{e.preventDefault();EMAIL=$("email").value.trim().toLowerCase();
   if(!/@boringcopycompany\.com$/.test(EMAIL))return say("Use your @boringcopycompany.com email.",true);
   $("b1").disabled=true;say("Sending code…");
@@ -84,12 +219,11 @@ $("f1").onsubmit=async e=>{e.preventDefault();EMAIL=$("email").value.trim().toLo
   catch(e){say("Couldn’t reach the server. Try again.",true)}finally{$("b1").disabled=false}};
 $("f2").onsubmit=async e=>{e.preventDefault();$("b2").disabled=true;say("Checking…");
   try{const r=await call("verifyCode",{email:EMAIL,code:$("code").value});if(!r.ok)return say(r.error,true);
-    store(r.data.token);loadList(r.data.token)}
+    TOKEN=r.data.token;store(TOKEN);loadList()}
   catch(e){say("Couldn’t reach the server. Try again.",true)}finally{$("b2").disabled=false}};
 $("back").onclick=()=>{showLogin();say("")};
 $("q").addEventListener("input",render);
-$("grid").addEventListener("click",async e=>{const b=e.target.closest("button[data-l]");if(!b)return;
-  try{await navigator.clipboard.writeText(b.dataset.l);b.textContent="Copied ✓";b.classList.add("ok")}catch(_){prompt("Copy this link:",b.dataset.l)}
-  setTimeout(()=>{b.textContent="Copy link";b.classList.remove("ok")},1800)});
-const t=stored(); if(t) loadList(t); else showLogin();
+$("grid").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){location.hash="r="+o.dataset.open;return}
+  const b=e.target.closest("button[data-l]");if(b)copyBtn(b,b.dataset.l)});
+TOKEN=stored(); if(TOKEN) loadList(); else showLogin();
 </script></body></html>
