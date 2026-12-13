@@ -1,10 +1,17 @@
 """BCCo report builder. Runs on GitHub Actions every few minutes:
 asks the portal for work, builds / revises / publishes reports, commits the pages."""
 import base64, copy, glob, json, os, re, secrets, shutil, subprocess, sys, time, traceback
-import cv2, numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from services import Portal, Claude
+
+if __name__ == "__main__" and "--peek" in sys.argv:  # quick check before the heavy tools are installed
+    n = Portal().call("bPeek")["count"]
+    print("work waiting:", n, flush=True)
+    with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a") as f: f.write(f"work={'yes' if n else 'no'}\n")
+    sys.exit(0)
+
+import cv2, numpy as np
 import sheetdata as sd
 import screens as sc
 import writer
@@ -259,11 +266,6 @@ def job_publish(portal, a):
 
 def main():
     portal = Portal()
-    if "--peek" in sys.argv:
-        n = portal.call("bPeek")["count"]
-        log("work waiting:", n)
-        with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a") as f: f.write(f"work={'yes' if n else 'no'}\n")
-        return
     q = portal.call("bQueue")
     n = sum(len(q.get(k, [])) for k in ["builds", "actions", "comments"])
     if not n: log("nothing to do"); return
